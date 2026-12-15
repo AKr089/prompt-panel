@@ -1,0 +1,111 @@
+<Window x:Class="PromptPanel.Views.ManageWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Prompt 库管理"
+        Width="940" Height="640"
+        MinWidth="760" MinHeight="500"
+        WindowStartupLocation="CenterScreen">
+  <Grid Margin="12">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="170" />
+      <ColumnDefinition Width="280" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+
+    <!-- 分组 -->
+    <DockPanel Grid.Column="0" Margin="0,0,8,0">
+      <TextBlock DockPanel.Dock="Top" Text="分组" FontWeight="Medium" Margin="0,0,0,6" />
+      <ListBox x:Name="GroupList" SelectionChanged="GroupList_SelectionChanged" />
+    </DockPanel>
+
+    <!-- 条目列表 -->
+    <DockPanel Grid.Column="1" Margin="0,0,8,0">
+      <TextBlock DockPanel.Dock="Top" Text="Prompt" FontWeight="Medium" Margin="0,0,0,6" />
+
+      <Grid DockPanel.Dock="Top" Margin="0,0,0,6">
+        <TextBox x:Name="SearchBox" TextChanged="SearchBox_TextChanged" />
+        <TextBlock x:Name="SearchPlaceholder" Text="搜索标题 / 描述 / 内容 / 标签"
+                   Foreground="Gray" FontSize="12" Margin="4,0,0,0"
+                   VerticalAlignment="Center" IsHitTestVisible="False" />
+      </Grid>
+
+      <WrapPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+        <Button Content="新增" Padding="10,4" Margin="0,0,4,4" Click="Add_Click" />
+        <Button Content="删除" Padding="10,4" Margin="0,0,4,4" Click="Delete_Click" />
+        <Button Content="上移" Padding="10,4" Margin="0,0,4,4" Click="MoveUp_Click" />
+        <Button Content="下移" Padding="10,4" Margin="0,0,4,4" Click="MoveDown_Click" />
+        <Button x:Name="PinButton" Content="置顶" Padding="10,4" Margin="0,0,4,4" Click="Pin_Click" />
+        <Button Content="回收站" Padding="10,4" Margin="0,0,4,4" Click="Trash_Click" />
+        <Button Content="导入" Padding="10,4" Margin="0,0,4,4" Click="Import_Click" />
+        <Button Content="导入文件夹" Padding="10,4" Margin="0,0,4,4" Click="ImportFolder_Click" />
+        <Button Content="导出" Padding="10,4" Margin="0,0,4,4" Click="Export_Click" />
+        <CheckBox x:Name="RecursiveBox" Content="含子文件夹" Margin="2,4,0,4"
+                  FontSize="12" VerticalAlignment="Center"
+                  ToolTip="仅对「导入文件夹」生效：勾选后会递归读取子文件夹里的 .txt / .md" />
+      </WrapPanel>
+
+      <ListBox x:Name="ItemList" SelectionChanged="ItemList_SelectionChanged">
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <Grid Margin="0,2">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <StackPanel Grid.Column="0">
+                <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+                <TextBlock Text="{Binding Description}" Foreground="Gray" FontSize="11"
+                           TextWrapping="Wrap" MaxHeight="34" TextTrimming="CharacterEllipsis" />
+              </StackPanel>
+              <TextBlock Grid.Column="1" Text="{Binding Group}" Foreground="Gray" FontSize="11"
+                         Margin="8,0,0,0" VerticalAlignment="Center" />
+            </Grid>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </DockPanel>
+
+    <!-- 编辑区 -->
+    <Grid Grid.Column="2">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+
+      <TextBlock Grid.Row="0" Text="标题" Margin="0,0,0,4" />
+      <TextBox x:Name="TitleBox" Grid.Row="1" Margin="0,0,0,10" />
+
+      <TextBlock Grid.Row="2" Text="描述（显示在面板标题下方，不限字数）" Margin="0,0,0,4" />
+      <TextBox x:Name="DescBox" Grid.Row="3" Margin="0,0,0,10" Height="64"
+               AcceptsReturn="True" TextWrapping="Wrap"
+               VerticalScrollBarVisibility="Auto" />
+
+      <TextBlock Grid.Row="4" Text="分组" Margin="0,0,0,4" />
+      <TextBox x:Name="GroupBox" Grid.Row="5" Margin="0,0,0,10" />
+
+      <TextBlock Grid.Row="6" Text="标签（逗号分隔）" Margin="0,0,0,4" />
+      <TextBox x:Name="TagsBox" Grid.Row="7" Margin="0,0,0,10" />
+
+      <TextBlock Grid.Row="8" Margin="0,0,0,4"
+                 Text="内容（可用变量：{selection}  {clipboard}  {date}  {date:yyyy-MM-dd}）" />
+      <TextBox x:Name="ContentBox" Grid.Row="9" Margin="0,0,0,10"
+               AcceptsReturn="True" AcceptsTab="True" TextWrapping="Wrap"
+               VerticalScrollBarVisibility="Auto"
+               FontFamily="Consolas" />
+
+      <DockPanel Grid.Row="10">
+        <Button Content="保存" DockPanel.Dock="Right" Padding="16,5" Click="Save_Click" />
+        <TextBlock x:Name="StatusText" VerticalAlignment="Center" Foreground="Gray" />
+      </DockPanel>
+    </Grid>
+  </Grid>
+</Window>

@@ -1,0 +1,194 @@
+<Window x:Class="PromptPanel.Views.PanelWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Prompt 面板"
+        Width="360" Height="520"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        Topmost="True"
+        ResizeMode="NoResize"
+        ShowActivated="False"
+        UseLayoutRounding="True">
+
+  <Border x:Name="RootBorder"
+          Background="{DynamicResource PanelBg}"
+          BorderBrush="{DynamicResource PanelBorder}"
+          BorderThickness="1"
+          CornerRadius="10"
+          Margin="6">
+    <Border.Effect>
+      <DropShadowEffect BlurRadius="14" ShadowDepth="2" Opacity="0.22" />
+    </Border.Effect>
+
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+
+      <!-- 标题栏：可拖拽移动面板，双击复位到默认位置 -->
+      <Border x:Name="TitleBar" Grid.Row="0" Background="Transparent"
+              Padding="12,8,8,0" Cursor="SizeAll"
+              MouseLeftButtonDown="TitleBar_MouseLeftButtonDown"
+              MouseMove="TitleBar_MouseMove"
+              MouseLeftButtonUp="TitleBar_MouseLeftButtonUp">
+        <DockPanel>
+          <Button x:Name="SettingsButton"
+                  DockPanel.Dock="Right"
+                  Content="设置"
+                  FontSize="11"
+                  Padding="8,2"
+                  BorderThickness="0"
+                  Background="Transparent"
+                  Foreground="{DynamicResource Accent}"
+                  Cursor="Hand"
+                  Click="SettingsButton_Click" />
+          <TextBlock Text="Prompt 面板 · 可拖拽"
+                     FontSize="11"
+                     VerticalAlignment="Center"
+                     Foreground="{DynamicResource TextSecondary}" />
+        </DockPanel>
+      </Border>
+
+      <!-- 搜索框：鼠标模式下不聚焦，点击后才激活面板 -->
+      <Border Grid.Row="1" Padding="12,8,12,8">
+        <Border Background="{DynamicResource InputBg}" CornerRadius="6" Padding="8,6">
+          <Grid>
+            <TextBox x:Name="SearchBox"
+                     BorderThickness="0"
+                     Background="Transparent"
+                     Foreground="{DynamicResource TextPrimary}"
+                     CaretBrush="{DynamicResource TextPrimary}"
+                     FontSize="13"
+                     VerticalContentAlignment="Center"
+                     TextChanged="SearchBox_TextChanged"
+                     PreviewMouseDown="SearchBox_PreviewMouseDown" />
+            <TextBlock x:Name="SearchPlaceholder"
+                       Text="点击这里搜索 prompt"
+                       Foreground="{DynamicResource TextPlaceholder}"
+                       FontSize="13"
+                       VerticalAlignment="Center"
+                       IsHitTestVisible="False" />
+          </Grid>
+        </Border>
+      </Border>
+
+      <!-- 条目列表 -->
+      <Grid Grid.Row="2">
+        <ListBox x:Name="ItemList"
+                 BorderThickness="0"
+                 Background="Transparent"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 HorizontalContentAlignment="Stretch"
+                 PreviewMouseMove="ItemList_PreviewMouseMove"
+                 PreviewMouseLeftButtonUp="ItemList_PreviewMouseLeftButtonUp">
+          <ListBox.ItemContainerStyle>
+            <Style TargetType="ListBoxItem">
+              <Setter Property="Padding" Value="0" />
+              <Setter Property="Margin" Value="6,2" />
+              <Setter Property="BorderThickness" Value="0" />
+              <Setter Property="Background" Value="Transparent" />
+              <Setter Property="Template">
+                <Setter.Value>
+                  <ControlTemplate TargetType="ListBoxItem">
+                    <Border x:Name="Bd" CornerRadius="6" Padding="10,8" Background="{TemplateBinding Background}">
+                      <ContentPresenter />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                      <Trigger Property="IsMouseOver" Value="True">
+                        <Setter TargetName="Bd" Property="Background" Value="{DynamicResource RowHover}" />
+                      </Trigger>
+                      <Trigger Property="IsSelected" Value="True">
+                        <Setter TargetName="Bd" Property="Background" Value="{DynamicResource RowSelected}" />
+                      </Trigger>
+                    </ControlTemplate.Triggers>
+                  </ControlTemplate>
+                </Setter.Value>
+              </Setter>
+            </Style>
+          </ListBox.ItemContainerStyle>
+
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <Grid>
+                <Grid.ToolTip>
+                  <TextBlock Text="{Binding Content}" MaxWidth="420" MaxHeight="260"
+                             TextWrapping="Wrap" FontSize="12" />
+                </Grid.ToolTip>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="26" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Width="18" Height="18" CornerRadius="4"
+                        VerticalAlignment="Center" Background="{DynamicResource IndexBadgeBg}">
+                  <TextBlock Text="{Binding IndexText}" FontSize="11"
+                             HorizontalAlignment="Center" VerticalAlignment="Center"
+                             Foreground="{DynamicResource TextSecondary}" />
+                </Border>
+
+                <!-- 标题 + desc：desc 样式与分组一致，不限字数，超出自动换行 -->
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                  <TextBlock Text="{Binding Title}" FontSize="13"
+                             TextTrimming="CharacterEllipsis"
+                             Foreground="{DynamicResource TextPrimary}" />
+                  <TextBlock Text="{Binding Description}" FontSize="11"
+                             TextWrapping="Wrap" Margin="0,2,0,0"
+                             Foreground="{DynamicResource TextSecondary}">
+                    <TextBlock.Style>
+                      <Style TargetType="TextBlock">
+                        <Setter Property="Visibility" Value="Visible" />
+                        <Style.Triggers>
+                          <DataTrigger Binding="{Binding Description}" Value="">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </TextBlock.Style>
+                  </TextBlock>
+                </StackPanel>
+
+                <TextBlock Grid.Column="2" Text="{Binding Group}" FontSize="11"
+                           VerticalAlignment="Top" Margin="8,2,0,0"
+                           Foreground="{DynamicResource TextSecondary}" />
+              </Grid>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+
+        <TextBlock x:Name="EmptyText"
+                   Text="无匹配项"
+                   Foreground="{DynamicResource TextSecondary}"
+                   FontSize="13"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   Visibility="Collapsed" />
+      </Grid>
+
+      <!-- 底部提示 -->
+      <Border Grid.Row="3" BorderBrush="{DynamicResource Divider}" BorderThickness="0,1,0,0" Padding="12,8">
+        <DockPanel>
+          <Button x:Name="ManageButton"
+                  DockPanel.Dock="Right"
+                  Content="管理"
+                  FontSize="12"
+                  Padding="10,3"
+                  BorderThickness="0"
+                  Background="Transparent"
+                  Foreground="{DynamicResource Accent}"
+                  Cursor="Hand"
+                  Click="ManageButton_Click" />
+          <TextBlock x:Name="HintText"
+                     Text="单击条目粘贴 · 点击面板外关闭"
+                     FontSize="12"
+                     VerticalAlignment="Center"
+                     Foreground="{DynamicResource TextSecondary}" />
+        </DockPanel>
+      </Border>
+    </Grid>
+  </Border>
+</Window>

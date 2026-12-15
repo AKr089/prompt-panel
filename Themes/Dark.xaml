@@ -1,0 +1,14 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <SolidColorBrush x:Key="PanelBg" Color="#1F2126" />
+  <SolidColorBrush x:Key="PanelBorder" Color="#3A3D45" />
+  <SolidColorBrush x:Key="Divider" Color="#2E3138" />
+  <SolidColorBrush x:Key="InputBg" Color="#2A2D34" />
+  <SolidColorBrush x:Key="TextPrimary" Color="#E8EAED" />
+  <SolidColorBrush x:Key="TextSecondary" Color="#9AA0A8" />
+  <SolidColorBrush x:Key="TextPlaceholder" Color="#6E747D" />
+  <SolidColorBrush x:Key="RowHover" Color="#2A2E36" />
+  <SolidColorBrush x:Key="RowSelected" Color="#2C3A56" />
+  <SolidColorBrush x:Key="Accent" Color="#5B8DEF" />
+  <SolidColorBrush x:Key="IndexBadgeBg" Color="#33363E" />
+</ResourceDictionary>

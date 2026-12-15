@@ -1,0 +1,6 @@
+C:\Users\Administrator\WorkBuddy\2026-12-09-17-20-03\prompt-panel\dist\D3DCompiler_47_cor3.dll
+C:\Users\Administrator\WorkBuddy\2026-12-09-17-20-03\prompt-panel\dist\PenImc_cor3.dll
+C:\Users\Administrator\WorkBuddy\2026-12-09-17-20-03\prompt-panel\dist\PresentationNative_cor3.dll
+C:\Users\Administrator\WorkBuddy\2026-12-09-17-20-03\prompt-panel\dist\vcruntime140_cor3.dll
+C:\Users\Administrator\WorkBuddy\2026-12-09-17-20-03\prompt-panel\dist\wpfgfx_cor3.dll
+C:\Users\Administrator\WorkBuddy\2026-12-09-17-20-03\prompt-panel\dist\PromptPanel.exe
